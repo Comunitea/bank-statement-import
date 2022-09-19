@@ -159,8 +159,6 @@ class OnlineBankStatementProviderNordigen(models.Model):
         ):
             institution_id = SANDBOX_INSTITUTION_ID
         self.nordigen_last_requisition_ref = str(uuid4())
-        # TO DELETE
-        institution_id = "SANDBOXFINANCE_SFIN0000"
         url = NORDIGEN_ENDPOINT + "/requisitions/"
         response = requests.post(
             url,
