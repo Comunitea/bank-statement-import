@@ -371,7 +371,7 @@ class OnlineBankStatementProviderNordigen(models.Model):
             if not transactions:
                 return res
             for tr in transactions.get("transactions", {}).get("booked", []):
-                string_date = tr.get("bookingDate") or tr.get("valueDate")
+                string_date = tr.get("valueDate") or tr.get("bookingDate")
                 # CHECK ME: if there's not date string, is transaction still valid?
                 if not string_date:
                     continue
@@ -398,14 +398,11 @@ class OnlineBankStatementProviderNordigen(models.Model):
                 # https://nordigen.com/en/docs/account-information/output/transactions/
                 if amount_currency >= 0:
                     partner_name = tr.get("debtorName", "") or ""
+                    account_number = tr.get("debtorAccount", {}).get("iban") or ""
                 else:
                     partner_name = tr.get("creditorName", "") or ""
+                    account_number = tr.get("creditorAccount", {}).get("iban") or ""
                 ref = self._nordigen_get_ref(tr)
-                account_number = ""
-                if tr.get("debtorAccount", {}):
-                    account_number = tr.get("debtorAccount", {}).get("iban")
-                if tr.get("creditorAccount", {}):
-                    account_number = tr.get("creditorAccount", {}).get("iban")
                 res.append(
                     {
                         "sequence": sequence,
