@@ -370,7 +370,9 @@ class OnlineBankStatementProviderNordigen(models.Model):
             sequence = 0
             if not transactions:
                 return res
-            for tr in transactions.get("transactions", {}).get("booked", []):
+            for tr in transactions.get("transactions", {}).get(
+                "booked", []
+            ) + transactions.get("transactions", {}).get("pending", []):
                 string_date = tr.get("valueDate") or tr.get("bookingDate")
                 # CHECK ME: if there's not date string, is transaction still valid?
                 if not string_date:
